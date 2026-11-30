@@ -239,42 +239,49 @@
         </div>
 
         <div>
-          <h2>Preview</h2>
-          <div id="shot-status" class="small">No screenshot loaded.</div>
-          <div class="row" style="margin-top:8px; align-items:center;">
-            <label for="shot-zoom" style="margin:0; font-size:13px; color:var(--muted);">Zoom</label>
-            <input id="shot-zoom" type="range" min="50" max="300" value="100" style="width:180px; margin:0;">
-            <span id="shot-zoom-val" class="small" style="min-width:42px;">100%</span>
-            <button id="shot-zoom-reset" style="padding:4px 8px; font-size:12px;">Reset</button>
-          </div>
-          <div class="shot-wrap" id="shot-wrap" style="margin-top:10px; display:none;">
-            <img id="shot-img" alt="Screenshot preview">
-            <img id="shot-hudref" class="hud-ref-overlay" alt="" style="display:none;">
-            <div id="shot-overlay" class="shot-overlay"></div>
-          </div>
-          <div class="row" style="margin-top:10px; align-items:center;">
-            <label for="shot-page" style="margin:0;">Page</label>
-            <select id="shot-page" style="background:var(--input); color:var(--text); border:1px solid var(--border); padding:8px; border-radius:6px;">
-              <option value="1">Page 1 (1-120)</option>
-              <option value="2">Page 2 (121-240)</option>
-              <option value="3">Page 3 (241-360)</option>
-              <option value="4">Page 4 (361-480)</option>
-              <option value="5">Page 5 (481-600)</option>
-              <option value="6">Page 6 (601-732)</option>
-            </select>
-          </div>
-          <div class="card">
-            <div class="row" style="justify-content:space-between; align-items:center;">
-              <strong>Detected missing (<span id="shot-missing-count">0</span>)</strong>
-              <button id="shot-add">Add detected to Needed</button>
+          <div style="display:grid; grid-template-columns: minmax(0,1fr) 320px; gap:16px; align-items:start;">
+            <div>
+              <h2>Preview</h2>
+              <div id="shot-status" class="small">No screenshot loaded.</div>
+              <div class="row" style="margin-top:8px; align-items:center;">
+                <label for="shot-zoom" style="margin:0; font-size:13px; color:var(--muted);">Zoom</label>
+                <input id="shot-zoom" type="range" min="50" max="300" value="100" style="width:180px; margin:0;">
+                <span id="shot-zoom-val" class="small" style="min-width:42px;">100%</span>
+                <button id="shot-zoom-reset" style="padding:4px 8px; font-size:12px;">Reset</button>
+              </div>
+              <div class="shot-wrap" id="shot-wrap" style="margin-top:10px; display:none;">
+                <img id="shot-img" alt="Screenshot preview">
+                <img id="shot-hudref" class="hud-ref-overlay" alt="" style="display:none;">
+                <div id="shot-overlay" class="shot-overlay"></div>
+              </div>
+              <div class="row" style="margin-top:10px; align-items:center;">
+                <label for="shot-page" style="margin:0;">Page</label>
+                <select id="shot-page" style="background:var(--input); color:var(--text); border:1px solid var(--border); padding:8px; border-radius:6px;">
+                  <option value="1">Page 1 (1-120)</option>
+                  <option value="2">Page 2 (121-240)</option>
+                  <option value="3">Page 3 (241-360)</option>
+                  <option value="4">Page 4 (361-480)</option>
+                  <option value="5">Page 5 (481-600)</option>
+                  <option value="6">Page 6 (601-732)</option>
+                </select>
+              </div>
             </div>
-            <div id="shot-missing-list" class="small" style="margin-top:8px;"></div>
-          </div>
-
-          <div class="card">
-            <strong>Add needed item by name/ID</strong>
-            <input id="direct-search" type="text" placeholder="Type item name or ID..." autocomplete="off" style="margin-top:8px;">
-            <div id="direct-results" class="search-results" style="display:none"></div>
+            <div>
+              <div class="card" style="margin-top:0;">
+                <div class="row" style="justify-content:space-between; align-items:center;">
+                  <strong>Detected missing (<span id="shot-missing-count">0</span>)</strong>
+                </div>
+                <div class="row" style="margin-top:8px;">
+                  <button id="shot-add">Add detected to Needed</button>
+                </div>
+                <div id="shot-missing-list" class="small" style="margin-top:8px;"></div>
+              </div>
+              <div class="card">
+                <strong>Add needed item by name/ID</strong>
+                <input id="direct-search" type="text" placeholder="Type item name or ID..." autocomplete="off" style="margin-top:8px;">
+                <div id="direct-results" class="search-results" style="display:none"></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
