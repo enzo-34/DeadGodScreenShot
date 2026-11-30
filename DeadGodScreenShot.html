@@ -32,7 +32,7 @@
     main { padding: 0 24px 24px; }
     .panel { display: none; background: var(--panel); border: 1px solid var(--border); border-radius: 0 10px 10px 10px; padding: 20px; min-height: 420px; }
     .panel.active { display: block; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid { display: grid; grid-template-columns: minmax(320px, 420px) minmax(0, 1fr); gap: 20px; }
     @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } }
     h2 { margin: 0 0 10px; font-size: 18px; color: var(--accent); }
     .muted { color: var(--muted); font-size: 13px; line-height: 1.45; }
@@ -81,7 +81,7 @@
     .step-num { width: 52px; color: var(--muted); font-size: 12px; flex-shrink: 0; text-align: right; }
     .hit-badge { margin-left: auto; }
     .grid > div { min-width: 0; }
-    .shot-wrap { position: relative; display: block; width: 100%; max-width: 100%; overflow: auto; border: 1px solid var(--border); background: #111; }
+    .shot-wrap { position: relative; display: block; width: fit-content; max-width: 100%; margin: 0 auto; overflow: auto; border: 1px solid var(--border); background: #111; }
     .shot-wrap img { display: block; max-width: 100%; height: auto; transform-origin: top left; }
     .shot-overlay { position: absolute; left: 0; top: 0; pointer-events: none; }
     .hud-ref-overlay { position: absolute; pointer-events: none; opacity: 0.45; image-rendering: pixelated; border: 1px solid rgba(93,169,255,0.9); box-shadow: 0 0 0 1px rgba(0,0,0,0.8); filter: contrast(1.8) saturate(1.4) brightness(1.1); z-index: 5; }
@@ -170,38 +170,38 @@
       <div class="grid">
         <div>
           <h2>Screenshot Import</h2>
-          <p class="muted">Paste or upload a collection screenshot. Set the grid so each slot is covered, then detect missing/question-mark slots. The tool infers item IDs from the first slot ID and marks detected missing items in your Needed list.</p>
+          <p class="muted">Paste or upload a collection screenshot. Align the grid once in Configuration, then detect missing/question-mark slots. Detected items can be added to your Needed list.</p>
           <label for="shot-file">Screenshot image</label>
           <input id="shot-file" type="file" accept="image/*">
           <p class="small">You can also paste an image from clipboard while this tab is open (Ctrl+V).</p>
-
-          <div class="controls-grid">
-            <div><label for="shot-start-id">First slot ID</label><input id="shot-start-id" type="text" value="1"></div>
-            <div><label for="shot-cols">Columns</label><input id="shot-cols" type="text" value="20"></div>
-            <div><label for="shot-rows">Rows</label><input id="shot-rows" type="text" value="6"></div>
-            <div><label for="shot-x">Offset X (px)</label><input id="shot-x" type="text" value="271"></div>
-            <div><label for="shot-y">Offset Y (px)</label><input id="shot-y" type="text" value="280"></div>
-            <div><label for="shot-cell-w">Cell W (px)</label><input id="shot-cell-w" type="text" value="64"></div>
-            <div><label for="shot-cell-h">Cell H (px)</label><input id="shot-cell-h" type="text" value="64"></div>
-            <div><label for="shot-gap-x">Gap X (px)</label><input id="shot-gap-x" type="text" value="0"></div>
-            <div><label for="shot-gap-y">Gap Y (px)</label><input id="shot-gap-y" type="text" value="0"></div>
-            <div><label for="shot-threshold">Match tolerance: <span id="shot-threshold-val">13</span></label><input id="shot-threshold" type="range" min="0" max="100" value="13"></div>
-          </div>
 
           <div class="row" style="margin-top:12px;">
             <button id="shot-draw">Draw grid</button>
             <button class="primary" id="shot-detect">Auto-detect missing</button>
             <button id="shot-clear">Clear detections</button>
           </div>
-          <p class="small">Uses saved missing-icon template when available; otherwise heuristic. Adjust Match tolerance if detection misses or over-detects. Click cells to toggle manually.</p>
+          <p class="small">Uses saved missing-icon template when available; otherwise heuristic. Click cells to toggle manually.</p>
+
           <div class="card">
             <div class="row" style="justify-content:space-between;">
-              <strong>Missing Template / Grid</strong>
+              <strong>Configuration (Grid + Template)</strong>
               <button id="cfg-toggle">Show/Hide</button>
             </div>
-            <div id="cfg-panel" style="margin-top:10px;">
-              <p class="small" style="margin-top:0;">Align the grid manually by dragging it on the preview and adjusting cell/offset values. Optionally crop a missing-item icon template for better auto-detection.</p>
-              <div class="row" style="margin-bottom:8px;">
+            <div id="cfg-panel" style="display:none; margin-top:10px;">
+              <p class="small" style="margin-top:0;">Grid alignment and detection template. Usually set once for fullscreen/1080p screenshots.</p>
+              <div class="controls-grid">
+                <div><label for="shot-start-id">First slot ID</label><input id="shot-start-id" type="text" value="1"></div>
+                <div><label for="shot-cols">Columns</label><input id="shot-cols" type="text" value="20"></div>
+                <div><label for="shot-rows">Rows</label><input id="shot-rows" type="text" value="6"></div>
+                <div><label for="shot-x">Offset X (px)</label><input id="shot-x" type="text" value="271"></div>
+                <div><label for="shot-y">Offset Y (px)</label><input id="shot-y" type="text" value="280"></div>
+                <div><label for="shot-cell-w">Cell W (px)</label><input id="shot-cell-w" type="text" value="64"></div>
+                <div><label for="shot-cell-h">Cell H (px)</label><input id="shot-cell-h" type="text" value="64"></div>
+                <div><label for="shot-gap-x">Gap X (px)</label><input id="shot-gap-x" type="text" value="0"></div>
+                <div><label for="shot-gap-y">Gap Y (px)</label><input id="shot-gap-y" type="text" value="0"></div>
+                <div><label for="shot-threshold">Match tolerance: <span id="shot-threshold-val">13</span></label><input id="shot-threshold" type="range" min="0" max="100" value="13"></div>
+              </div>
+              <div class="row" style="margin-top:10px; margin-bottom:8px;">
                 <label style="margin:0; font-size:13px; color:var(--muted);">Crop mode</label>
                 <select id="cfg-mode" style="background:var(--input); color:var(--text); border:1px solid var(--border); padding:8px; border-radius:6px;">
                   <option value="">None (drag grid)</option>
@@ -225,7 +225,7 @@
               <strong>Needed items (<span id="needed-count">0</span>)</strong>
               <button id="needed-toggle">Show/Hide</button>
             </div>
-            <div id="needed-panel" style="display:none; margin-top:10px;">
+            <div id="needed-panel" style="margin-top:10px;">
               <div class="row" style="margin-bottom:8px;">
                 <button id="export-needed">Export</button>
                 <button id="import-needed">Import</button>
