@@ -191,7 +191,6 @@
           <div class="row" style="margin-top:12px;">
             <button id="shot-draw">Draw grid</button>
             <button class="primary" id="shot-detect">Auto-detect missing</button>
-            <button id="shot-add">Add detected to Needed</button>
             <button id="shot-clear">Clear detections</button>
           </div>
           <p class="small">Uses saved missing-icon template when available; otherwise heuristic. Adjust Match tolerance if detection misses or over-detects. Click cells to toggle manually.</p>
@@ -218,6 +217,23 @@
                 <button id="cfg-save-grid">Save grid to config</button>
                 <button id="cfg-load-grid">Load grid from config</button>
               </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="row" style="justify-content:space-between;">
+              <strong>Needed items (<span id="needed-count">0</span>)</strong>
+              <button id="needed-toggle">Show/Hide</button>
+            </div>
+            <div id="needed-panel" style="display:none; margin-top:10px;">
+              <div class="row" style="margin-bottom:8px;">
+                <button id="export-needed">Export</button>
+                <button id="import-needed">Import</button>
+                <button id="clear-needed">Clear</button>
+              </div>
+              <textarea id="needed-import" placeholder="Paste exported JSON here, then click Import" style="margin-top:8px; display:none;"></textarea>
+              <div id="needed-pills" style="margin-top:10px;"></div>
+              <p class="small">Needed items are saved in your browser and used by Floor Scanner and Item List.</p>
             </div>
           </div>
         </div>
@@ -248,7 +264,10 @@
             </select>
           </div>
           <div class="card">
-            <strong>Detected missing (<span id="shot-missing-count">0</span>)</strong>
+            <div class="row" style="justify-content:space-between; align-items:center;">
+              <strong>Detected missing (<span id="shot-missing-count">0</span>)</strong>
+              <button id="shot-add">Add detected to Needed</button>
+            </div>
             <div id="shot-missing-list" class="small" style="margin-top:8px;"></div>
           </div>
 
@@ -256,20 +275,6 @@
             <strong>Add needed item by name/ID</strong>
             <input id="direct-search" type="text" placeholder="Type item name or ID..." autocomplete="off" style="margin-top:8px;">
             <div id="direct-results" class="search-results" style="display:none"></div>
-          </div>
-
-          <div class="card">
-            <div class="row" style="justify-content:space-between;">
-              <strong>Needed items (<span id="needed-count">0</span>)</strong>
-              <div class="row">
-                <button id="export-needed">Export</button>
-                <button id="import-needed">Import</button>
-                <button id="clear-needed">Clear</button>
-              </div>
-            </div>
-            <textarea id="needed-import" placeholder="Paste exported JSON here, then click Import" style="margin-top:8px; display:none;"></textarea>
-            <div id="needed-pills" style="margin-top:10px;"></div>
-            <p class="small">Needed items are saved in your browser and used by Floor Scanner and Item List.</p>
           </div>
         </div>
       </div>
@@ -1871,6 +1876,7 @@ function parseUnlock(unlock) {
 
 
     document.getElementById('cfg-toggle').onclick = () => { const p=document.getElementById('cfg-panel'); p.style.display = p.style.display==='none' ? 'block' : 'none'; };
+    document.getElementById('needed-toggle').onclick = () => { const p=document.getElementById('needed-panel'); p.style.display = p.style.display==='none' ? 'block' : 'none'; };
     document.getElementById('cfg-mode').addEventListener('change', updateCropBoxStyle);
     document.getElementById('cfg-clear-mode').onclick = () => {
       const mode = cfgMode();
