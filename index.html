@@ -85,6 +85,12 @@
     .shot-wrap img { display: block; max-width: 100%; height: auto; transform-origin: top left; }
     .shot-overlay { position: absolute; left: 0; top: 0; pointer-events: none; }
     .hud-ref-overlay { position: absolute; pointer-events: none; opacity: 0.45; image-rendering: pixelated; border: 1px solid rgba(93,169,255,0.9); box-shadow: 0 0 0 1px rgba(0,0,0,0.8); filter: contrast(1.8) saturate(1.4) brightness(1.1); z-index: 5; }
+    .flash-page {
+      border: 1px solid rgba(255,255,255,0.95) !important;
+      background: rgba(255,255,255,0.14) !important;
+      box-shadow: 0 0 0 2px rgba(255,255,255,0.18) !important;
+      transition: border-color 1.5s ease, background 1.5s ease, box-shadow 1.5s ease;
+    }
     .shot-cell { position: absolute; border: 1px solid rgba(255,255,255,0.15); box-sizing: border-box; pointer-events: auto; cursor: pointer; }
     .shot-cell.missing { background: rgba(224,107,107,0.28); border-color: rgba(224,107,107,0.95); box-shadow: inset 0 0 0 1px rgba(224,107,107,0.5); }
     .shot-cell .cell-id { position:absolute; left:1px; top:1px; font-size:9px; background:rgba(0,0,0,0.6); color:#fff; padding:0 2px; line-height:1.2; }
@@ -193,10 +199,6 @@
                 <input id="cfg-auto-next-page" type="checkbox" style="width:auto; margin:0;">
                 Auto-advance page when importing another screenshot
               </label>
-              <label style="display:flex; gap:8px; align-items:center; margin:0 0 10px; font-size:13px; color:var(--muted);">
-                <input id="cfg-auto-next-page" type="checkbox" style="width:auto; margin:0;">
-                Auto-advance page when importing another screenshot
-              </label>
               <div class="controls-grid">
                 <div><label for="shot-start-id">First slot ID</label><input id="shot-start-id" type="text" value="1"></div>
                 <div><label for="shot-cols">Columns</label><input id="shot-cols" type="text" value="20"></div>
@@ -264,7 +266,7 @@
               </div>
               <div class="row" style="margin-top:10px; align-items:center;">
                 <label for="shot-page" style="margin:0;">Page</label>
-                <select id="shot-page" style="background:var(--input); color:var(--text); border:1px solid var(--border); padding:8px; border-radius:6px;">
+                <select id="shot-page" style="background:var(--input); color:var(--text); border:1px solid var(--border); padding:8px; border-radius:6px; transition: border-color 1.5s ease, background 1.5s ease, box-shadow 1.5s ease;">
                   <option value="1">Page 1 (1-120)</option>
                   <option value="2">Page 2 (121-240)</option>
                   <option value="3">Page 3 (241-360)</option>
@@ -1560,7 +1562,7 @@ function parseUnlock(unlock) {
       el.classList.remove('flash-page');
       void el.offsetWidth;
       el.classList.add('flash-page');
-      setTimeout(() => el.classList.remove('flash-page'), 800);
+      setTimeout(() => el.classList.remove('flash-page'), 1800);
     }
     function loadShotFile(file) {
       if (!file || !file.type.startsWith('image/')) return;
